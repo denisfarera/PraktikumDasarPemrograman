@@ -26,10 +26,28 @@ public class Kafe07 {
     }
 
     public static int hitungTotalHarga07(int pilihanMenu, int banyakItem) {
-        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+        int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
 
         int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargaTotal;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskon = total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskon = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            diskon = diskon + total * 10 / 100;
+        }
+
+        return diskon;
     }
 
     public static void main(String[] args) {
@@ -47,15 +65,34 @@ public class Kafe07 {
 
         Menu(nama, isMember, jam);
 
-        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = Denis.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = Denis.nextInt();
+        int totalHarga = 0;
+        String lagi;
+        do {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = Denis.nextInt();
 
-        int totalBayar = hitungTotalHarga07(pilihanMenu, banyakItem);
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+            } else {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                int banyakItem = Denis.nextInt();
+                totalHarga += hitungTotalHarga07(pilihanMenu, banyakItem);
+            }
 
-        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+            System.out.print("Pesan menu lain? (y/n): ");
+            lagi = Denis.next();
+        } while (lagi.equalsIgnoreCase("y"));
 
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = Denis.next();
+
+        int diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+        int totalBayar = totalHarga - diskon;
+
+        System.out.println("Total harga   : Rp" + totalHarga);
+        System.out.println("Diskon        : Rp" + diskon);
+        System.out.println("Total dibayar : Rp" + totalBayar);
+        
         Denis.close();
     }
 }
